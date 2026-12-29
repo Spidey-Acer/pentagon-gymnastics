@@ -205,9 +205,8 @@ This project is built using a modern web development stack:
    # Connect to your database
    psql -h localhost -U postgres -d Pentagon_gymnastics
    
-   # Insert admin user (password is hashed version of "admin123")
-   INSERT INTO "User" (email, password, role) 
-   VALUES ('admin@Pentagongym.com', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin');
+   # Register normally in the app first, then make that account the administrator
+   UPDATE "User" SET role = 'admin' WHERE email = 'your-email@example.com';
    ```
 
 #### Problem: "Prisma Client not generated"
@@ -253,13 +252,9 @@ npx prisma migrate dev
    npx prisma db pull
    ```
 
-### Default Admin Credentials
+### The Administrator Account
 
-After successful seeding, use these credentials to login:
-
-**🔑 Admin Login:**
-- **Email**: `admin@Pentagongym.com`
-- **Password**: `admin123`
+There is no default password. Set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASS` (at least 12 characters) before you run the seed; without them no administrator is created.
 
 **📝 Available User Roles:**
 - `admin`: Full access to admin dashboard and user management
