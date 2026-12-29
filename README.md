@@ -366,18 +366,8 @@ npx prisma studio
 # Or use SQL directly:
 psql -h localhost -U gym_admin -d pentagon_gym
 
-# Create admin user:
-INSERT INTO "User" (email, password, role, forename, surname, address, "dateOfBirth", "phoneNumber") 
-VALUES (
-  'admin@pentagongym.com',
-  '$2b$10$example.hash.here',  -- Use bcrypt to hash password
-  'admin',
-  'Admin',
-  'User',
-  '123 Gym Street',
-  '1990-01-01',
-  '+44 123 456 7890'
-);
+# Register normally in the app first, then make that account the administrator:
+UPDATE "User" SET role = 'admin' WHERE email = 'your-email@example.com';
 ```
 
 ## 🌐 Production Deployment

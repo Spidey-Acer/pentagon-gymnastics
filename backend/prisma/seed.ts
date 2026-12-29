@@ -2,26 +2,32 @@ import { prisma } from "../src/lib/prisma";
 import bcrypt from "bcryptjs";
 
 async function main() {
-  // Create admin user
-  const adminEmail = "admin@pentagongym.com";
-  const adminPassword = await bcrypt.hash("admin123", 10);
+  // The administrator is created only when both values are set outside the code.
+  const adminEmail = process.env.SEED_ADMIN_EMAIL;
+  const adminPass = process.env.SEED_ADMIN_PASS;
 
-  await prisma.user.upsert({
-    where: { email: adminEmail },
-    update: {},
-    create: {
-      email: adminEmail,
-      password: adminPassword,
-      role: "admin",
-      forename: "Admin",
-      surname: "User",
-      address: "123 Gym Street",
-      dateOfBirth: new Date("1990-01-01"),
-      phoneNumber: "555-0123",
-    },
-  });
-
-  console.log("Admin user created: admin@pentagongym.com / admin123");
+  if (adminEmail && adminPass) {
+    if (adminPass.length < 12) {
+      throw new Error("SEED_ADMIN_PASS needs at least 12 characters");
+    }
+    await prisma.user.upsert({
+      where: { email: adminEmail },
+      update: {},
+      create: {
+        email: adminEmail,
+        password: await bcrypt.hash(adminPass, 10),
+        role: "admin",
+        forename: "Admin",
+        surname: "User",
+        address: "123 Gym Street",
+        dateOfBirth: new Date("1990-01-01"),
+        phoneNumber: "555-0123",
+      },
+    });
+    console.log("Administrator is set up");
+  } else {
+    console.log("No administrator created: SEED_ADMIN_EMAIL and SEED_ADMIN_PASS are not set");
+  }
 
   const classes = [
     { name: "Yoga", description: "Mind-body harmony through asanas." },
@@ -170,7 +176,6 @@ async function main() {
   console.log(
     "🏃‍♀️ Created 8 fitness classes with morning, afternoon, evening sessions"
   );
-  console.log("👨‍💼 Admin login: admin@pentagongym.com / admin123");
 
   // Initialize test payment cards
   const testCards = [

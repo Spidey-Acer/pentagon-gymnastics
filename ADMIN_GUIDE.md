@@ -15,11 +15,9 @@
    UPDATE "User" SET role = 'admin' WHERE email = 'your-email@example.com';
    ```
 
-#### **Default Admin Credentials (if seeded):**
-- **Email**: `admin@Pentagongym.com`
-- **Password**: `admin123`
+#### **The administrator account**
 
-⚠️ **CHANGE THESE CREDENTIALS IMMEDIATELY IN PRODUCTION!**
+There is no default password. Set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASS` (at least 12 characters) before you run the seed; without them no administrator is created.
 
 ## 🚀 How to Login as Admin
 
